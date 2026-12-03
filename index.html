@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<h1>WELCOME TO THE DATE NIGHT AND CHILLS</h1>
+	<h3>REGISTRY</h3>
+</head>
+<body>
+	<div class="one">
+		<h5>ENTER EMAIL TO GET STARTED</h5>
+		<input class="two" type="text" name="EMAIL" placeholder="Please Enter Your Email..">
+		<h5 class="a">ENTER PASSWORD</h5>
+		<input class="three" type="password" name="password" placeholder="Please Enter Your Password.....">
+
+	<details class="four">
+		<summary>GET HELP</summary>
+		<ul>
+			<li>Use Password Instead</li>
+			<li>Resend Email sign in code</li>
+			<li>Contact us at datenightandchill.com</li>
+		</ul>
+	</details>
+	</div>	
+				<p id="error" style="color: red; display: none;">
+					please fill in everything to continue
+				</p>	
+
+	<nav>
+		 <a href="home.html" id="next"><button><strong>GET STARTED</strong></button></a>
+	</nav>
+	
+
+<style>
+	body{
+		background-color: #121A26;
+		color: darkred;
+	}
+	h1{
+		color: white;
+	}
+	h3{
+		color: white;
+	}
+	.one{
+		background-color:  #121A26;
+		margin-left: 10%;
+		margin-right: 10%;
+		height: 450px;
+		border-radius: 20px;
+
+	}
+	.a{
+		margin-top: 100px;
+	}
+	.two{
+		margin-left: 10%;
+		margin-right: 10%;
+		height: 30px;
+		width: 80%;
+		padding: 5px;
+		border-radius: 10px;
+
+
+	}
+	.three{
+		margin-left: 10%;
+		margin-right: 10%;
+		height: 30px;
+		width: 80%;
+		padding: 5px;
+		border-radius: 10px;
+	}
+	.four{
+		margin-top: 30px;
+	}
+	.four summary{
+		cursor: pointer;
+	}
+	.four ul{
+		list-style: none;
+		padding: 0;
+	}
+	nav{
+		margin-top: 30px;
+		margin-left: 45%;
+	}
+	button{
+		background-color: darkred;
+		height:70px;
+		width: 200px;
+		border-radius: 10px;
+	}
+	summary{
+		color: darkred;
+	}
+</style>
+</body>
+	<script>
+		const email = document.querySelector(".two");
+		const password = document.querySelector(".three");
+		const error = document.getElementById("error");
+
+			document.getElementById("next").addEventListener("click", function(e){
+				if(email.value.trim()===""||password.value.trim()===""){
+					e.preventDefault();
+					error.style.display = "block";
+				}
+				else{
+					error.style.display = "none";
+				}
+			});
+	</script>
+	
+
+</html>

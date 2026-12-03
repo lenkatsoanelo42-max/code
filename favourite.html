@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Favourite - Date Night and Chills</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top">
+        <div class="one">
+            <h1>DATE NIGHT AND CHILLS</h1>
+        </div>
+
+        <div class="two">
+            <nav>
+                <a href="home.html"><button>HOME</button></a>
+                <a href="favourite.html"><button>My Favourite</button></a>
+            </nav>
+        </div>
+    </div>
+
+    <h3>My Favourite</h3>
+
+    <div id="favGrid" class="fav-grid"></div>
+
+
+    <div id="popup">
+        <div id="popupBox">
+            <img id="popupImg" src="" alt="">
+            <span id="closeBtn">X</span>
+
+            <div id="popupText">
+                <h2 id="popupTitle"></h2>
+                <p id="popupInfo"></p>
+                <button id="trailerBtn">▶ Watch Trailer</button>
+                <button id="favBtn">♥ Remove from Favourite</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var favGrid = document.getElementById("favGrid");
+        var popup = document.getElementById("popup");
+        var favourites = JSON.parse(localStorage.getItem("favourites")) || [];
+        var current = null;
+
+        function showFavourites() {
+            favGrid.innerHTML = "";
+
+            if (favourites.length === 0) {
+                favGrid.innerHTML = '<p class="empty">No favourites yet. Go to the home page, click a movie and add it.</p>';
+                return;
+            }
+
+            favourites.forEach(function (movie) {
+                var card = document.createElement("div");
+                card.className = "fav-card";
+
+                card.innerHTML =
+                    '<img src="' + movie.img + '" alt="' + movie.title + '">' +
+                    "<h4>" + movie.title + "</h4>" +
+                    "<p>" + movie.info + "</p>";
+
+                card.onclick = function () {
+                    openPopup(movie);
+                };
+
+                favGrid.appendChild(card);
+            });
+        }
+
+        function openPopup(movie) {
+            current = movie;
+            document.getElementById("popupTitle").innerText = movie.title;
+            document.getElementById("popupInfo").innerText = movie.info;
+            document.getElementById("popupImg").src = movie.img;
+            popup.style.display = "flex";
+        }
+
+        document.getElementById("favBtn").onclick = function () {
+            favourites = favourites.filter(function (m) {
+                return m.title !== current.title;
+            });
+            localStorage.setItem("favourites", JSON.stringify(favourites));
+            popup.style.display = "none";
+            showFavourites();
+        };
+
+
+        document.getElementById("trailerBtn").onclick = function () {
+            var search = encodeURIComponent(current.title + " official trailer");
+            window.open("https://www.youtube.com/results?search_query=" + search, "_blank");
+        };
+
+        document.getElementById("closeBtn").onclick = function () {
+            popup.style.display = "none";
+        };
+
+        popup.onclick = function (e) {
+            if (e.target === popup) {
+                popup.style.display = "none";
+            }
+        };
+
+        showFavourites();
+    </script>
+
+</body>
+</html>
